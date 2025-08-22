@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Login - WE TOO #TIMEBANK </title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #ff7e5f;
+            --accent-color: #6b8e23;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --error-color: #dc3545;
+            --success-color: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+       body {
+    background: url('https://scontent.fvga12-1.fna.fbcdn.net/v/t39.30808-6/475183385_1810413396463146_4596949318996545309_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=E7MqmIJy3_oQ7kNvwFQKzhK&_nc_oc=AdkjxWl6NK_PrMJyg1PGzXnP0A514JWVqeurRulYolpDtjBhzgiyd1YT--0z9LZn7do_2F6GVkODYACXd8xW1DYv&_nc_zt=23&_nc_ht=scontent.fvga12-1.fna&_nc_gid=pmEe7iwUPJV4iz3rERakTw&oh=00_AfTEUocb4ufePe6Iowpp60Rop61J0dW3sQucER7Wg7GgRg&oe=6892DA48') no-repeat center center fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            flex-grow: 1;
+        }
+        
+        h1 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.2);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a7a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(107, 142, 35, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3a5a80;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(74, 111, 165, 0.3);
+        }
+        
+        .biometric-section {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .biometric-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .biometric-options {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .biometric-btn {
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            width: 100%;
+            max-width: 300px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .biometric-btn:hover {
+            background-color: #e9ecef;
+            border-color: var(--accent-color);
+        }
+        
+        .biometric-btn i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .biometric-btn p {
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .error {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+        
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem auto;
+            display: none;
+        }
+        
+        #video {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+        
+        #canvas {
+            display: none;
+        }
+        
+        .capture-btn {
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .captured-face {
+            max-width: 150px;
+            border-radius: 8px;
+            margin: 1rem auto;
+            display: none;
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .login-option-btn {
+            width: 48%;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .register-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .biometric-btn {
+                width: 100%;
+            }
+            
+            .login-options {
+                flex-direction: column;
+            }
+            
+            .login-option-btn {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html">WE TOO #TIMEBANK </a></div>
+            <div class="nav-links">
+                 <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('services') }}">Services</a>
+    <a href="{{ url_for('help_page') }}">Help</a>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h1>Senior Login</h1>
+        
+        <div class="login-options">
+            <button id="traditionalLoginBtn" class="btn btn-secondary login-option-btn">Traditional Login</button>
+            <button id="biometricLoginBtn" class="btn btn-primary login-option-btn">Biometric Login</button>
+        </div>
+        
+        <!-- Traditional Login Form (hidden by default) -->
+        <form id="traditionalLoginForm" style="display: none;">
+            <div class="form-group">
+                <label for="username">Username or Email</label>
+                <input type="text" id="username" name="username" required>
+                <div id="usernameError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <div class="error" id="passwordError"></div>
+                <div class="forgot-password">
+                    <a href="{{ url_for('forgot_bp.forgot_password') }}">Forgot password?</a>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+        </form>
+        
+        <!-- Biometric Login Section (hidden by default) -->
+        <div id="biometricLoginSection" style="display: none;">
+            <div class="biometric-section">
+                <h3>Authenticate with Face ID</h3>
+                <p>Please use your face to login</p>
+                
+                <div class="biometric-options">
+                    <div class="biometric-btn" id="faceLoginBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Use Face ID</p>
+                    </div>
+                </div>
+                
+                <!-- Face verification interface (hidden by default) -->
+                <div class="video-container" id="faceVerification">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <button type="button" class="btn btn-primary capture-btn" id="verifyFaceBtn">Verify Face</button>
+                    <img id="verifiedFace" class="captured-face" alt="Verified face">
+                </div>
+                
+                <div id="biometricStatus" style="margin-top: 1rem;"></div>
+                <div id="biometricError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <button id="backToOptionsBtn" type="button" class="btn btn-secondary">Back to Login Options</button>
+            </div>
+        </div>
+        
+        <div class="register-link">
+            Don't have an account? <a href="{{ url_for('senior_register') }}">Register here</a>
+
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 WE TOO #TIMEBANK . All rights reserved.</p>
+    </footer>
+
+    <script>
+        // DOM elements
+const traditionalLoginBtn = document.getElementById('traditionalLoginBtn');
+const biometricLoginBtn = document.getElementById('biometricLoginBtn');
+const traditionalLoginForm = document.getElementById('traditionalLoginForm');
+const biometricLoginSection = document.getElementById('biometricLoginSection');
+const backToOptionsBtn = document.getElementById('backToOptionsBtn');
+
+const video = document.getElementById('video');
+const canvas = document.getElementById('canvas');
+const verifyFaceBtn = document.getElementById('verifyFaceBtn');
+const verifiedFace = document.getElementById('verifiedFace');
+const faceVerification = document.getElementById('faceVerification');
+const biometricStatus = document.getElementById('biometricStatus');
+
+// Login option selection
+traditionalLoginBtn.addEventListener('click', function() {
+    traditionalLoginForm.style.display = 'block';
+    biometricLoginSection.style.display = 'none';
+    traditionalLoginBtn.classList.add('btn-primary');
+    traditionalLoginBtn.classList.remove('btn-secondary');
+    biometricLoginBtn.classList.add('btn-secondary');
+    biometricLoginBtn.classList.remove('btn-primary');
+});
+
+biometricLoginBtn.addEventListener('click', function() {
+    traditionalLoginForm.style.display = 'none';
+    biometricLoginSection.style.display = 'block';
+    biometricLoginBtn.classList.add('btn-primary');
+    biometricLoginBtn.classList.remove('btn-secondary');
+    traditionalLoginBtn.classList.add('btn-secondary');
+    traditionalLoginBtn.classList.remove('btn-primary');
+});
+
+backToOptionsBtn.addEventListener('click', function() {
+    traditionalLoginForm.style.display = 'none';
+    biometricLoginSection.style.display = 'none';
+    traditionalLoginBtn.classList.remove('btn-primary');
+    traditionalLoginBtn.classList.add('btn-secondary');
+    biometricLoginBtn.classList.remove('btn-primary');
+    biometricLoginBtn.classList.add('btn-secondary');
+
+    // Stop camera if running
+    if (video.srcObject) {
+        const stream = video.srcObject;
+        stream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+        faceVerification.style.display = 'none';
+    }
+});
+
+// Face login - open camera
+document.getElementById('faceLoginBtn').addEventListener('click', async function() {
+    document.getElementById('biometricError').textContent = "";
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+                facingMode: 'user'
+            },
+            audio: false
+        });
+
+        faceVerification.style.display = "block";
+        video.srcObject = stream;
+        verifyFaceBtn.style.display = "block";
+        verifiedFace.style.display = "none";
+
+        biometricStatus.innerHTML = "<p>Please position your face in the frame and click 'Verify Face'</p>";
+
+    } catch (err) {
+        console.error("Error accessing camera:", err);
+        biometricStatus.innerHTML = `<p class='error'>Camera access denied: ${err.message}</p>`;
+    }
+});
+
+// Verify face and send to backend
+verifyFaceBtn.addEventListener('click', async function() {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext('2d');
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const faceDataUrl = canvas.toDataURL('image/png');
+    verifiedFace.src = faceDataUrl;
+    verifiedFace.style.display = "block";
+
+    // Stop video stream
+    const stream = video.srcObject;
+    stream.getTracks().forEach(track => track.stop());
+
+    video.style.display = "none";
+    verifyFaceBtn.style.display = "none";
+
+    biometricStatus.innerHTML = "<p>Verifying your face... Please wait</p>";
+
+    try {
+        const response = await fetch('/face_login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ faceImage: faceDataUrl })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            biometricStatus.innerHTML = "<p class='success'><i class='fas fa-check-circle'></i> Face verified! Logging you in...</p>";
+            setTimeout(() => {
+                window.location.href = result.redirect;
+            }, 1000);
+        } else {
+            biometricStatus.innerHTML = `<p class='error'>${result.message}</p>`;
+            verifiedFace.style.display = "none";
+            video.style.display = "block";
+            verifyFaceBtn.style.display = "block";
+        }
+
+    } catch (err) {
+        console.error("Face login error:", err);
+        biometricStatus.innerHTML = "<p class='error'>Face login failed. Try again.</p>";
+        verifiedFace.style.display = "none";
+        video.style.display = "block";
+        verifyFaceBtn.style.display = "block";
+    }
+});
+
+// Traditional login form submission
+traditionalLoginForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Clear previous errors
+    document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+    let isValid = true;
+
+    const username = document.getElementById('username').value;
+    if (username.length === 0) {
+        document.getElementById('usernameError').textContent = 'Username or email is required';
+        isValid = false;
+    }
+
+    const password = document.getElementById('password').value;
+    if (password.length === 0) {
+        document.getElementById('passwordError').textContent = 'Password is required';
+        isValid = false;
+    }
+
+    if (isValid) {
+        try {
+            const response = await fetch('/password_login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                window.location.href = result.redirect || '/student_dashboard';
+            } else {
+                document.getElementById('passwordError').textContent = result.message;
+            }
+
+        } catch (error) {
+            console.error('Login error:', error);
+            document.getElementById('passwordError').textContent = 'Login failed. Please try again.';
+        }
+    }
+});      
+    </script>
+</body>
+</html>

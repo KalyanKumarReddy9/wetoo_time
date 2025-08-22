@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE TOO #TIMEBANK - Bridging the generation gap</title>
+    <!-- Add Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* [Keep all your existing CSS styles] */
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #ff7e5f;
+            --accent-color: #6b8e23;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url('https://seniorslifestylecare.com/wp-content/uploads/2016/11/bigstock-Helping-hands-care-for-the-el-79012273.jpg') no-repeat center center fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            flex-grow: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 220px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-student {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-student:hover {
+            background-color: #ff6a45;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 126, 95, 0.3);
+        }
+        
+        .btn-senior {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-senior:hover {
+            background-color: #5a7a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(107, 142, 35, 0.3);
+        }
+        
+        .login-section {
+            margin-top: 3rem;
+        }
+        
+        .login-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .login-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .login-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid;
+        }
+        
+        .student-login {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            background-color: transparent;
+        }
+        
+        .student-login:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .senior-login {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: transparent;
+        }
+        
+        .senior-login:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Donation Button Styles */
+        .donate-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .donate-btn:hover {
+            background-color: #ff6a45;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 126, 95, 0.4);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        .modal h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .donate-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 1rem;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .donate-submit:hover {
+            background-color: #5a7a1a;
+        }
+        
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .thank-you h2 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .thank-you p {
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+        }
+        
+        .thank-you-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .thank-you-btn:hover {
+            background-color: #3a5a80;
+        }
+        
+        .upi-options {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+        
+        .upi-option {
+            text-align: center;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .upi-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .upi-option img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* QR Popup Styles */
+        .qr-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .qr-popup-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .qr-popup-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .qr-popup-content p {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .qr-popup-content img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn-container, .login-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .donate-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .upi-options {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary-color);">
+            <div class="container">
+                <a class="navbar-brand" href="/">WE TOO #TIMEBANK</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/help">Help</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>WE TOO #TIMEBANK</h1>
+            <p>When the young lend a hand to the seniors they don't just carry weight - they carry <b>wisdom, compassion, and the future of the kinder heart</b></p>
+            <p>"Initiative taken by <b> Vasavya Mahila Mandali (VMM)</b> in collaboration with <b> NTR District collector Dr.G.Lakshmisha I.A.S </b></p>
+
+            <div class="btn-container">
+                
+                <a href="/student_register" class="btn btn-senior">Register as Student</a>
+
+                <a href="/senior_register" class="btn btn-senior">Register as Senior</a>
+            </div>
+
+            <div class="login-section">
+                <h2>Already have an account?</h2>
+                <div class="login-btns">
+                    <a href="/s_login" class="login-btn student-login">Student Login</a>
+                    <a href="/o_login" class="login-btn senior-login">Senior Login</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/about">About Us</a>
+            <a href="/services">Our Services</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="/help">Contact</a>
+        </div>
+        <p>&copy; 2025 WE TOO #TIMEBANK. All rights reserved.</p>
+    </footer>
+
+    <!-- Donation Button -->
+    <button class="donate-btn" id="donateBtn">Donate</button>
+
+    <!-- Donation Modal -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div id="donationForm">
+                <h2>Support Our Cause</h2>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                    <small id="nameError" class="text-danger"></small>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <small id="emailError" class="text-danger"></small>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Donation Amount (₹)</label>
+                    <input type="number" id="amount" placeholder="Enter amount in INR" min="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">I am a:</label>
+                    <select id="userType" required>
+                        <option value="student">Student</option>
+                        <option value="senior">Senior</option>
+                        <option value="other">Other Supporter</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="upi-options">
+                        <div class="upi-option" onclick="selectUPI('gpay')">
+                            <img src="https://telecomtalk.info/wp-content/uploads/2022/12/gpay-how-to-create-or-find-upi.jpg" alt="Google Pay">
+                            <div>Google Pay</div>
+                        </div>
+                        <div class="upi-option" onclick="selectUPI('phonepe')">
+                            <img src="https://static.thearcweb.com/images/PROD/PROD-aa944068-e222-41c1-83a1-4cf50c14444e.png" alt="PhonePe">
+                            <div>PhonePe</div>
+                        </div>
+                        <div class="upi-option" onclick="selectUPI('paytm')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Paytm_logo.png/640px-Paytm_logo.png" alt="Paytm">
+                            <div>Paytm</div>
+                        </div>
+                    </div>
+                    <small id="upiError" class="text-danger"></small>
+                </div>
+                <button class="donate-submit" id="submitDonation">Donate Now</button>
+            </div>
+            <div class="thank-you" id="thankYou">
+                <h2>Thank You for Your Donation!</h2>
+                <p>Your contribution will help us bridge the generation gap and create meaningful connections.</p>
+                <button class="thank-you-btn" id="closeThankYou">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Popup -->
+    <div class="qr-popup" id="qrPopup">
+        <div class="qr-popup-content">
+            <span class="close-btn" id="closeQRPopup">&times;</span>
+            <h2>Scan to Donate</h2>
+            <p>Use any UPI app to scan this QR code:</p>
+            <img id="qrImage" src="" alt="UPI QR Code">
+            <p id="qrAmount"></p>
+            <div class="form-group">
+                <label for="transactionId">Transaction ID:</label>
+                <input type="text" id="transactionId" placeholder="Enter transaction ID after payment">
+                <small id="transactionError" class="text-danger"></small>
+            </div>
+            <button class="donate-submit" id="submitTransaction">Submit Transaction</button>
+        </div>
+    </div>
+
+    <!-- Add Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // DOM Elements
+        const donateBtn = document.getElementById('donateBtn');
+        const donationModal = document.getElementById('donationModal');
+        const closeModal = document.getElementById('closeModal');
+        const donationForm = document.getElementById('donationForm');
+        const thankYou = document.getElementById('thankYou');
+        const qrPopup = document.getElementById('qrPopup');
+        const qrImage = document.getElementById('qrImage');
+        const qrAmount = document.getElementById('qrAmount');
+        const submitDonation = document.getElementById('submitDonation');
+        const submitTransaction = document.getElementById('submitTransaction');
+        const closeThankYou = document.getElementById('closeThankYou');
+        const closeQRPopup = document.getElementById('closeQRPopup');
+
+        // UPI IDs
+        const upiIDs = {
+            gpay: 'purnavalluri03@oksbi',
+            phonepe: '9392806522@ibl',
+            paytm: '9392806522@ptyes'
+        };
+
+        let selectedUPIMethod = null;
+        let donationData = {};
+
+        // Event Listeners
+        donateBtn.addEventListener('click', openDonationModal);
+        closeModal.addEventListener('click', closeDonationModal);
+        submitDonation.addEventListener('click', processDonation);
+        submitTransaction.addEventListener('click', submitTransactionId);
+        closeThankYou.addEventListener('click', closeThankYouModal);
+        closeQRPopup.addEventListener('click', closeQRPopupModal);
+
+        // Functions
+        function openDonationModal() {
+            donationModal.style.display = 'flex';
+            donationForm.style.display = 'block';
+            thankYou.style.display = 'none';
+        }
+
+        function closeDonationModal() {
+            donationModal.style.display = 'none';
+        }
+
+        function selectUPI(method) {
+            selectedUPIMethod = method;
+            document.querySelectorAll('.upi-option').forEach(el => {
+                el.style.border = el.onclick.includes(method) ? '2px solid var(--primary-color)' : 'none';
+            });
+        }
+
+        function validateInputs() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const amount = document.getElementById('amount').value.trim();
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const upiError = document.getElementById('upiError');
+
+            // Reset errors
+            nameError.textContent = '';
+            emailError.textContent = '';
+            upiError.textContent = '';
+
+            let isValid = true;
+
+            if (!name) {
+                nameError.textContent = 'Please enter your name';
+                isValid = false;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = 'Please enter a valid email';
+                isValid = false;
+            }
+
+            if (!amount || isNaN(amount) || amount < 10) {
+                alert('Please enter a valid amount (minimum ₹10)');
+                isValid = false;
+            }
+
+            if (!selectedUPIMethod) {
+                upiError.textContent = 'Please select a payment method';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function processDonation() {
+            if (!validateInputs()) return;
+
+            donationData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                amount: document.getElementById('amount').value.trim(),
+                user_type: document.getElementById('userType').value,
+                payment_method: selectedUPIMethod,
+                transaction_id: ''
+            };
+
+            // Generate UPI URL
+            const upiID = upiIDs[selectedUPIMethod];
+            const upiUrl = `upi://pay?pa=${encodeURIComponent(upiID)}&pn=WeTooTimebank&am=${donationData.amount}&cu=INR&tn=Donation+by+${encodeURIComponent(donationData.name)}`;
+
+            // Show QR code
+            qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUrl)}`;
+            qrAmount.textContent = `Amount: ₹${donationData.amount}`;
+            
+            // Show QR popup
+            donationModal.style.display = 'none';
+            qrPopup.style.display = 'flex';
+        }
+
+        function submitTransactionId() {
+            const transactionId = document.getElementById('transactionId').value.trim();
+            if (!transactionId) {
+                document.getElementById('transactionError').textContent = 'Please enter transaction ID';
+                return;
+            }
+
+            donationData.transaction_id = transactionId;
+
+            // Send to backend
+            fetch('/donate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(donationData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message === 'Donation recorded successfully!') {
+                    qrPopup.style.display = 'none';
+                    donationModal.style.display = 'flex';
+                    donationForm.style.display = 'none';
+                    thankYou.style.display = 'block';
+                    document.getElementById('transactionId').value = '';
+                } else {
+                    alert('Error recording donation: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting donation');
+            });
+        }
+
+        function closeThankYouModal() {
+            donationModal.style.display = 'none';
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('userType').value = 'student';
+            document.querySelectorAll('.upi-option').forEach(el => el.style.border = 'none');
+            selectedUPIMethod = null;
+            donationData = {};
+            // Show form again
+            donationForm.style.display = 'block';
+            thankYou.style.display = 'none';
+        }
+
+        function closeQRPopupModal() {
+            qrPopup.style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === donationModal) {
+                closeDonationModal();
+            }
+            if (e.target === qrPopup) {
+                closeQRPopupModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+ <div id="services-page" class="page">
+                <h2>Our Services</h2>
+                <p>To Select the service you need Login as a Senior:</p>
+                
+                <div class="services-grid">
+                    <div class="service-card" onclick="showServiceModal('bank')">
+                        <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Bank Help">
+                        <h3>🏦 Bank Help</h3>
+                        <p>Assistance with banking transactions, ATM usage, or financial matters.</p>
+                    
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('hospital')">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Hospital Visit">
+                        <h3>🏥 Visit Hospital</h3>
+                        <p>Accompany you to hospital appointments or help with medical needs.</p>
+                      
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('ride')">
+                        <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Need a Ride">
+                        <h3>🚗 Need a Ride</h3>
+                        <p>Transportation to any location you need to go.</p>
+                     
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('mobile')">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Mobile Help">
+                        <h3>📱 Mobile Help</h3>
+                        <p>Assistance with smartphone or other mobile device issues.</p>
+                       
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('grocery')">
+                        <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Grocery Help">
+                        <h3>🧹 Grocery or Home Help</h3>
+                        <p>Help with shopping, errands, or light household tasks.</p>
+                       
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('bored')">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Spend Time">
+                        <h3>📖 Spend Time / Feeling Bored</h3>
+                        <p>Someone to talk to or spend time with when you're feeling lonely.</p>
+                    
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('govt')">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Government Services">
+                        <h3>🧾 Government Services Help</h3>
+                        <p>Assistance with government forms, applications, or services.</p>
+                    
+                    </div>
+                    <div class="service-card" onclick="showServiceModal('medicines')">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Pick up Medicines">
+                        <h3>📦 Pick up Medicines</h3>
+                        <p>Help picking up prescriptions or other medical needs.</p>
+           
+                    </div>
+                </div>
+            </div>
+            <style>
+                /* Full page layout */
+#services-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: linear-gradient(to right, #e0f7fa, #e1f5fe);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#services-page h2 {
+  font-size: 2.5rem;
+  color: #006064;
+  margin-bottom: 10px;
+}
+
+#services-page p {
+  font-size: 1.2rem;
+  color: #004d40;
+  margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Card Styles */
+.service-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.service-card h3 {
+  margin-top: 15px;
+  font-size: 1.3rem;
+  color: #00796b;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: #555;
+  padding: 10px 15px;
+  min-height: 60px;
+}
+
+/* Button Style */
+.service-card .btn {
+  background-color: #0097a7;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.service-card .btn:hover {
+  background-color: #006064;
+}
+
+                </style>

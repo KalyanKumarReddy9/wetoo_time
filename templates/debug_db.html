@@ -1,0 +1,41 @@
+
+    <h1>Database Debug</h1>
+    <h2>Seniors</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Created At</th>
+        </tr>
+        {% for senior in seniors %}
+        <tr>
+            <td>{{ senior.id }}</td>
+            <td>{{ senior.full_name }}</td>
+            <td>{{ senior.age }}</td>
+            <td>{{ senior.gender }}</td>
+            <td>{{ senior.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h2>Users</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Senior ID</th>
+            <th>Username</th>
+            <th>Password Hash</th>
+            <th>Created At</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.senior_id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.password[:20] }}...</td>
+            <td>{{ user.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
